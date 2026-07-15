@@ -26,7 +26,7 @@ const router = createBrowserRouter([
             {
                 path:"orders",
                 element:
-                <ProtectedRoutes>
+                <ProtectedRoutes roles={["user"]}>
                     <UserOrders/>
                 </ProtectedRoutes>
             },
@@ -42,7 +42,10 @@ const router = createBrowserRouter([
         children:[
             {
                 path:"userlist",
-                element:<UserList/>
+                element:
+                <ProtectedRoutes roles={["admin"]}>
+                <UserList/>
+                </ProtectedRoutes>
             }
         ]
     }

@@ -1,21 +1,24 @@
 import React, { useEffect, useState } from "react"
 import { Navigate } from "react-router-dom"
 
-const ProtectedRoutes = ({ children }) => {
+const ProtectedRoutes = ({ children, roles }) => {
     const [isLogin, setIsLogin] = useState(false)
-    const [isLoading, setIsLoading] = useState(true) 
+    const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
-               const token = localStorage.getItem("token")        
-                if (token) {
-                    setIsLogin(true)
-                
-                } else {
-                    setIsLogin(false)
-                    
-                }
-                setIsLoading(false)
-        
+        const token = localStorage.getItem("token")
+        const role = localStorage.getItem("role")
+        if (token) {
+            if (role && role.includes(role)) {
+                setIsLogin(true)
+            }
+
+        } else {
+            setIsLogin(false)
+
+        }
+        setIsLoading(false)
+
     }, [])
 
     if (isLoading) {

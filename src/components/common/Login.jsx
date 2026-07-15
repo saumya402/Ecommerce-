@@ -9,6 +9,7 @@ export const Login = () => {
   const submitHandler=(data)=>{
     console.log(data)
     localStorage.setItem("token","akjbkusjasmlkasmaskmasklmaskmasmss")
+    localStorage.setItem("user","ananabsbd")
     naviagate("/user")
 
   }
