@@ -12,6 +12,7 @@ const ProtectedRoutes = ({ children }) => {
                 
                 } else {
                     setIsLogin(false)
+                    
                 }
                 setIsLoading(false)
         
