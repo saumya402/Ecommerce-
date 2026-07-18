@@ -22,8 +22,9 @@ const router = createBrowserRouter([
         path:"/user",
         element:
         <UserNavbar/>,
-        children:[
+        children:[  
             {
+                
                 path:"orders",
                 element:
                 <ProtectedRoutes roles={["user"]}>
@@ -42,9 +43,9 @@ const router = createBrowserRouter([
         children:[
             {
                 path:"userlist",
-                element:
-                <ProtectedRoutes roles={["admin"]}>
-                <UserList/>
+                element:    
+                <ProtectedRoutes roles={["admin"]}> 
+                 <UserList/>
                 </ProtectedRoutes>
             }
         ]
@@ -56,3 +57,5 @@ const AppRoutes = ()=>{
     return <RouterProvider router={router}></RouterProvider>
 }
 export default AppRoutes;
+
+// https://youtu.be/4VXUlNRlT3c?si=qP-N6rnen1vc2LS1
