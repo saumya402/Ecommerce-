@@ -7,7 +7,7 @@ export const Shop = () => {
     const [products, setproducts] = useState([
         { id: 1, name: "Book", price: 100 },
         { id: 2, name: "Charger", price: 200 },
-        { id: 1, name: "Phone", price: 300 },
+        { id: 3, name: "Phone", price: 300 },
     ])
     return (
         <div className="min-h-screen bg-gray-100 py-10">
