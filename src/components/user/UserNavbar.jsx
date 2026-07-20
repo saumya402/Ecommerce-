@@ -4,7 +4,7 @@ import { NavLink, Link, Outlet } from 'react-router-dom';
 // Dynamic navigation links array (no hardcoding)
 const NAV_LINKS = [
   { name: 'My Orders', path: '/user/orders' },
-  {name:"Cart",path:"/user/cart"}
+  {name:"shop",path:"/user/shop"}
   
 ];
 

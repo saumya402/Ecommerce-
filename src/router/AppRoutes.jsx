@@ -7,6 +7,7 @@ import { UserList } from "../components/admin/UserList";
 import { UserOrders } from "../components/user/UserOrders";
 import { Cart } from "../components/user/Cart";
 import ProtectedRoutes from "../components/common/ProtectedRoutes";
+import { Shop } from "../components/user/Shop";
 
 
 const router = createBrowserRouter([
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
                 <ProtectedRoutes roles={["user"]}>
                     <UserOrders/>
                 </ProtectedRoutes>
+            },
+            {
+                path : "shop",
+                element : <Shop/>
             },
             {
                 path:"cart",

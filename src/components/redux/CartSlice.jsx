@@ -1,25 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const CartSlice = createSlice({
-    name : "cart",
-    initialState : {
-        cart:[]
+    name: "cart",
+    initialState: {
+        cart: []
     },
-    reducers:{
-        //action
-        //2 prams
-        //state == initialState
-        //action --1)type,payload
-        //type -> action call ---> switch case..
-        //type --> name/actionname  --> cart/addtoCart
-        //payload object --->
+    reducers: {
 
-        addtoCart:(state,action)=>{
-         
-            console.log("state...",state.cart)
+
+        addtoCart: (state, action) => {
+
+            console.log("state...", state.cart)
             console.log(action)
+            state.cart.push(action.payload)
         }
     }
 
 })
 export default CartSlice.reducer;
+export const { addtoCart } = CartSlice.actions;
