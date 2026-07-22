@@ -27,6 +27,7 @@ export const Shop = () => {
                     </thead>
 
                     <tbody>
+                        
                         {products.map((p) => {
                             return (
                                 <tr

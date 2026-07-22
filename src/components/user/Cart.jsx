@@ -11,7 +11,6 @@ export const Cart = () => {
         <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
           Shopping Cart
         </h1>
-
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-blue-500 text-white">
@@ -21,7 +20,6 @@ export const Cart = () => {
               <th className="p-3 border">Quantity</th>
             </tr>
           </thead>
-
           <tbody>
             {state.cart.cart.map((s) => (
               <tr
@@ -36,11 +34,11 @@ export const Cart = () => {
                 <td className="border p-3 font-semibold text-green-600">
                   {s.Quantity}
                 </td>
-                 <td className="px-6 py-4">
-                                                        <button onClick={() => { dispatch(RemoveFromCart(s)) }} className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer">
-                                                            Remove Item
-                                                        </button>
-                                                    </td>
+                <td className="px-6 py-4">
+                  <button onClick={() => { dispatch(RemoveFromCart(s)) }} className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer">
+                    Remove Item
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

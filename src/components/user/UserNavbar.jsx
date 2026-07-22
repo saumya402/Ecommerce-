@@ -5,7 +5,8 @@ import { NavLink, Link, Outlet } from 'react-router-dom';
 // Dynamic navigation links array (no hardcoding)
 const NAV_LINKS = [
   { name: 'My Orders', path: '/user/orders' },
-  {name:"shop",path:"/user/shop"}
+  {name:"shop",path:"/user/shop"},
+  {name:"Wallet",path : "/user/Wallet"}
   
 ];
 
@@ -124,6 +125,9 @@ export const UserNavbar = () => {
                   </span>
                 )}
               </Link>
+             <p>
+              {state.bank.balance}
+             </p>
 
               {/* Thin vertical separator */}
               <div className="h-6 w-px bg-slate-200"></div>

@@ -8,6 +8,7 @@ import { UserOrders } from "../components/user/UserOrders";
 import { Cart } from "../components/user/Cart";
 import ProtectedRoutes from "../components/common/ProtectedRoutes";
 import { Shop } from "../components/user/Shop";
+import { Wallet } from "../components/user/Wallet";
 
 
 const router = createBrowserRouter([
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
             {
                 path:"cart",
                 element:<Cart/>
+            },
+            {
+                path : "Wallet",
+                element : <Wallet/>
             }
         ]
     },
