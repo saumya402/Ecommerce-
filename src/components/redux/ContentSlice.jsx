@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { data } from "react-router-dom";
+import axios from "axios";
+
 
 export const fetchUserData = createAsyncThunk("content/fetchData",async()=>{
 
@@ -7,30 +8,28 @@ export const fetchUserData = createAsyncThunk("content/fetchData",async()=>{
     return res.data.data
 
 })
-const ContentSlice = createSlice({
-    name : "content",
-    initialState : {
-        data : [],
-        error : null,
-        loading : false
 
+
+const ContentSlice = createSlice({
+    name:"content",
+    initialState:{
+        data:[],
+        error:null,
+        loading:false
     },
-    reducers : {},
-    extraReducers : (builder) =>{
-        builder.addCase(data.pending, (state,action) => {
-            state.loading = true;
-           
+    reducers:{},
+    extraReducers:(builder)=>{
+        builder.addCase(fetchUserData.pending,(state,action)=>{
+            state.loading = true
         })
-        .addCase(data.fulfilled, (state, action) => {
-             state.data = action.payload;
-            state.loading = false;
-           
+        builder.addCase(fetchUserData.fulfilled,(state,action)=>{
+            state.data = action.payload
+            state.loading = false
         })
-        .addCase(data.rejected, (state, action) => {
-            state.loading = false;
-            state.error = action.error.message;
-        });
+        builder.addCase(fetchUserData.rejected,(state,action)=>{
+            state.loading = false
+            state.error = action.error.message
+        })
     }
 })
-
-export default ContentSlice.reducer;
+export default ContentSlice.reducer
