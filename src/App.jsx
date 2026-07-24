@@ -1,17 +1,25 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-// import './App.css'
 import AppRoutes from './router/AppRoutes'
+import { AuthContext } from './AuthContext'
+import { ThemeContent } from './components/user/ThemeContent'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [theme, settheme] = useState(localStorage.getItem("theme") || "light")
+  const [token, settoken] = useState("")
 
   return (
-   <div>
-        <AppRoutes></AppRoutes>
-   </div>
+    <AuthContext.Provider value={{ token, settoken }}>
+      <ThemeContent.Provider value={{ theme, settheme }}>
+        <div
+          style={{
+            backgroundColor: theme === "light" ? "white" : "black",
+            color: theme === "light" ? "black" : "white",
+          }}
+        >
+          <AppRoutes />
+        </div>
+      </ThemeContent.Provider>
+    </AuthContext.Provider>
   )
 }
 
