@@ -7,7 +7,6 @@ export const Wallet = () => {
     const [DepAmt, setDepAmt] = useState(0)
     const [WithAmt, setWithAmt] = useState(0)
     const DepoistHandler = () => {
-        Í
         dispatch(depositAction(Number(DepAmt)))
     }
     const WithdrawHandler = () => {

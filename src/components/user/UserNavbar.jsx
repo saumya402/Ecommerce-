@@ -12,15 +12,17 @@ const NAV_LINKS = [
 ];
 
 export const UserNavbar = () => {
-    const themeHandler=()=>
+  const {theme,settheme} = useContext(ThemeContent)
+  const state = useSelector(state=>state)
+
+  const themeHandler=()=>
   {
     settheme(theme=="light"?"dark":"light")
     localStorage.setItem("theme",theme=="light"?"dark":"light")
   }
 
-  const {theme,settheme} = useContext(ThemeContent)
    console.log("theme--->",theme)
-  const state = useSelector(state=>state)
+   console.log(state.bank.balance)
   console.log("Cart ",state.cart.cart)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
